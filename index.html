@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#17ABA3">
+<meta name="description" content="คำแนะนำหลังรับบริการทันตกรรม — Citylink DentalClinic">
+<title>Citylink DentalClinic — คำแนะนำหลังรับบริการ</title>
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sf0: #F4F3EF;
+  --sf1: #EDECEA;
+  --sf2: #FFFFFF;
+  --tp:  #1A1A18;
+  --ts:  #5C5C5A;
+  --tm:  #8C8C8A;
+  --bd:  rgba(0,0,0,0.09);
+  --bds: rgba(0,0,0,0.16);
+  --dg-bg: #FCEBEB;
+  --dg-bd: #F0B8B8;
+  --dg-tx: #A32D2D;
+  --dg-fi: #E24B4A;
+  --rd: 8px;
+  --ct:  #17ABA3;
+  --ct-bg: #DCF2F1;
+  --ct-dk: #0C7B76;
+  --ct-bd: #8DCFCC;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sf0: #1A1917;
+    --sf1: #262523;
+    --sf2: #302E2C;
+    --tp:  #EDECE8;
+    --ts:  #A8A7A4;
+    --tm:  #6E6D6A;
+    --bd:  rgba(255,255,255,0.09);
+    --bds: rgba(255,255,255,0.16);
+    --dg-bg: #501313;
+    --dg-bd: #791F1F;
+    --dg-tx: #F09595;
+    --dg-fi: #E24B4A;
+    --ct-bg: rgba(23,171,163,0.14);
+    --ct-dk: #6DD9D3;
+    --ct-bd: rgba(23,171,163,0.35);
+  }
+}
+
+html, body {
+  background: var(--sf0);
+  color: var(--tp);
+  font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans Thai', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  min-height: 100vh;
+}
+body { max-width: 480px; margin: 0 auto; }
+
+/* ── Header ── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--sf2);
+  border-bottom: 0.5px solid var(--bd);
+  padding: 1rem 1rem 0;
+}
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 0.9rem; }
+.logo-chip {
+  width: 50px; height: 50px;
+  border-radius: 11px;
+  background: var(--ct);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.clinic-name {
+  font-size: 16px; font-weight: 600;
+  color: var(--tp);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.clinic-sub { font-size: 12px; color: var(--tm); margin-top: 3px; }
+
+/* ── Tabs ── */
+.tabs { display: flex; }
+.tab-btn {
+  flex: 1;
+  background: none; border: none;
+  border-bottom: 2.5px solid transparent;
+  padding: 0.65rem 0.25rem;
+  font-size: 13.5px; font-weight: 400;
+  color: var(--tm);
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+  text-align: center;
+  font-family: inherit;
+}
+.tab-btn.active { font-weight: 600; color: var(--ct); border-bottom-color: var(--ct); }
+
+/* ── Content ── */
+.content { padding: 1rem; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── Proc badge ── */
+.proc-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--ct-bg);
+  color: var(--ct-dk);
+  border-radius: var(--rd);
+  padding: 5px 13px;
+  font-size: 13px; font-weight: 600;
+  margin-bottom: 1rem;
+}
+.proc-badge i { font-size: 15px; }
+
+/* ── Cards ── */
+.card {
+  background: var(--sf2);
+  border: 0.5px solid var(--bd);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.75rem;
+}
+.card-title {
+  font-size: 11px; font-weight: 600;
+  color: var(--tm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+}
+.item {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 0.55rem 0;
+  border-bottom: 0.5px solid var(--bd);
+}
+.item:last-child { border-bottom: none; padding-bottom: 0; }
+.item-icon { flex-shrink: 0; margin-top: 2px; color: var(--ct); font-size: 16px; }
+.item-text { font-size: 14px; line-height: 1.7; color: var(--tp); }
+.item-text strong { font-weight: 600; }
+
+/* ── Warning card ── */
+.warn-card {
+  background: var(--dg-bg);
+  border: 0.5px solid var(--dg-bd);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.75rem;
+}
+.warn-title {
+  font-size: 12px; font-weight: 600;
+  color: var(--dg-tx);
+  margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 6px;
+}
+.warn-item {
+  font-size: 13.5px;
+  color: var(--dg-tx);
+  padding: 3px 0;
+  display: flex; gap: 8px; align-items: flex-start;
+  line-height: 1.55;
+}
+.dot {
+  flex-shrink: 0;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--dg-fi);
+  margin-top: 7px;
+}
+
+/* ── Contact card ── */
+.contact-card {
+  background: var(--ct-bg);
+  border: 0.5px solid var(--ct-bd);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 1.5rem;
+}
+.contact-icon { font-size: 24px; color: var(--ct); flex-shrink: 0; }
+.contact-label { font-size: 14px; font-weight: 600; color: var(--ct-dk); margin-bottom: 2px; }
+.contact-sub { font-size: 12.5px; color: var(--ts); line-height: 1.5; }
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--tm);
+  padding: 0 1rem 2rem;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">
+    <div class="logo-chip" aria-hidden="true">
+      <svg viewBox="0 0 60 60" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="34" r="21" fill="none" stroke="white" stroke-width="2.8"/>
+        <path fill="white" d="M46,7.5 L47.3,11.2 L51.2,11.3 L48.1,13.7 L49.2,17.5 L46,15.2 L42.8,17.5 L43.9,13.7 L40.8,11.3 L44.7,11.2 Z"/>
+        <path fill="white" d="M21,34 C20,27 23,20 26,22 C27.5,23.5 28.5,21 30,21 C31.5,21 32.5,23.5 34,22 C37,20 40,27 39,34 C38.5,40 37,44 36,47 L34.5,53 C34,55.5 31.5,55.5 31,53 L30,47 L29,47 L28,53 C27.5,55.5 25,55.5 24.5,53 L23,47 C22,44 21.5,40 21,34Z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="clinic-name">Citylink DentalClinic</div>
+      <div class="clinic-sub">คำแนะนำหลังรับบริการทันตกรรม</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true"  onclick="show('ext',this)">ถอนฟัน</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" onclick="show('fill',this)">อุดฟัน</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" onclick="show('scale',this)">ขูดหินปูน</button>
+  </nav>
+</div>
+
+<main class="content">
+
+  <!-- ── ถอนฟัน ── -->
+  <section id="ext" class="section active" role="tabpanel">
+    <div class="proc-badge"><i class="ti ti-tooth"></i> การถอนฟัน</div>
+
+    <div class="card">
+      <div class="card-title">ทำทันทีหลังถอนฟัน</div>
+      <div class="item">
+        <i class="ti ti-clock item-icon"></i>
+        <div class="item-text">กัดผ้าก๊อซให้แน่น <strong>อย่างน้อย 60 นาที</strong> ห้ามพูดหรือถ่มน้ำลายระหว่างนั้น</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-apple item-icon"></i>
+        <div class="item-text">รับประทานอาหารอ่อน</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ข้อควรหลีกเลี่ยง 24–48 ชั่วโมง</div>
+      <div class="item">
+        <i class="ti ti-ban item-icon"></i>
+        <div class="item-text"><strong>ห้ามบ้วนน้ำแรง</strong> ดูดน้ำผ่านหลอด หรือบ้วนปาก</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-ban item-icon"></i>
+        <div class="item-text"><strong>ห้ามสูบบุหรี่</strong> หรือดื่มแอลกอฮอล์</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-ban item-icon"></i>
+        <div class="item-text"><strong>ห้ามอาหารร้อนจัด</strong> หรือแข็ง เช่น น้ำร้อน ของกรอบ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">การดูแลทั่วไป</div>
+      <div class="item">
+        <i class="ti ti-pill item-icon"></i>
+        <div class="item-text">รับประทานยาตามแพทย์สั่งครบ แม้อาการดีขึ้นแล้ว</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-brush item-icon"></i>
+        <div class="item-text">แปรงฟันได้ตามปกติ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">สำหรับผู้ป่วยเด็ก</div>
+      <div class="item">
+        <i class="ti ti-mood-kid item-icon"></i>
+        <div class="item-text">อาการชา อาจคงค้างอยู่ <strong>1–3 ชั่วโมง</strong> ให้ผู้ปกครองดูแลบุตรหลานไม่ให้กัดหรือดึงริมฝีปาก</div>
+      </div>
+    </div>
+
+    <div class="warn-card">
+      <div class="warn-title"><i class="ti ti-alert-triangle"></i> ติดต่อคลินิกทันที หากมีอาการ</div>
+      <div class="warn-item"><span class="dot"></span>เลือดออกไม่หยุดแม้กัดผ้าก๊อซนานกว่า 60 นาที</div>
+      <div class="warn-item"><span class="dot"></span>ปวดรุนแรงขึ้นหลังวันที่ 2–3 (อาจเป็น dry socket)</div>
+      <div class="warn-item"><span class="dot"></span>มีไข้สูง บวมมาก หรือขากรรไกรแข็ง</div>
+    </div>
+  </section>
+
+  <!-- ── อุดฟัน ── -->
+  <section id="fill" class="section" role="tabpanel">
+    <div class="proc-badge"><i class="ti ti-circle-check"></i> การอุดฟัน</div>
+
+    <div class="card">
+      <div class="card-title">ทำทันทีหลังอุดฟัน</div>
+      <div class="item">
+        <i class="ti ti-clock item-icon"></i>
+        <div class="item-text">หากได้รับยาชา <strong>รอให้ยาหมดฤทธิ์ก่อน</strong> (1–3 ชม.) จึงรับประทานอาหาร เพื่อป้องกันกัดริมฝีปากหรือลิ้นโดยไม่รู้สึก</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-circle-check item-icon"></i>
+        <div class="item-text"><strong>วัสดุสีเหมือนฟัน</strong> สามารถใช้งานได้ทันที</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-clock item-icon"></i>
+        <div class="item-text"><strong>วัสดุอุดสีโลหะ</strong> หลีกเลี่ยงการใช้งานบริเวณนั้น 24 ชั่วโมง</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">อาการที่พบได้และเป็นปกติ</div>
+      <div class="item">
+        <i class="ti ti-info-circle item-icon"></i>
+        <div class="item-text">เสียวหรือรู้สึกไม่สบายฟัน อาจมีได้ใน 1–2 สัปดาห์แรก แล้วจะดีขึ้นเอง</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-info-circle item-icon"></i>
+        <div class="item-text">ไวต่อความเย็นหรือร้อนชั่วคราว เป็นเรื่องปกติหลังอุดฟัน</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">การดูแลระยะยาว</div>
+      <div class="item">
+        <i class="ti ti-brush item-icon"></i>
+        <div class="item-text">แปรงฟัน 2 ครั้ง/วัน และใช้ไหมขัดฟันตามปกติ ไม่ต้องหลีกเลี่ยงบริเวณอุดฟัน</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-droplet-off item-icon"></i>
+        <div class="item-text">ลดอาหารและเครื่องดื่มที่มีน้ำตาลสูง ช่วยให้วัสดุอุดฟันอยู่ได้นาน</div>
+      </div>
+    </div>
+
+    <div class="warn-card">
+      <div class="warn-title"><i class="ti ti-alert-triangle"></i> ติดต่อคลินิกทันที หากมีอาการ</div>
+      <div class="warn-item"><span class="dot"></span>การสบฟันรู้สึกสูงหรือผิดปกติ ขบแล้วเจ็บ</div>
+      <div class="warn-item"><span class="dot"></span>ปวดฟันรุนแรง ปวดตุ๊บๆ หรือปวดร้าวขึ้นศีรษะ</div>
+      <div class="warn-item"><span class="dot"></span>วัสดุอุดหลุดหรือแตกออก</div>
+    </div>
+  </section>
+
+  <!-- ── ขูดหินปูน ── -->
+  <section id="scale" class="section" role="tabpanel">
+    <div class="proc-badge"><i class="ti ti-sparkles"></i> การขูดหินปูน</div>
+
+    <div class="card">
+      <div class="card-title">อาการที่พบได้และเป็นปกติ</div>
+      <div class="item">
+        <i class="ti ti-info-circle item-icon"></i>
+        <div class="item-text">เสียวหรือไวต่อความรู้สึก <strong>1–3 วัน</strong> หลังขูด โดยเฉพาะเมื่อโดนอาหารร้อน/เย็น</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-info-circle item-icon"></i>
+        <div class="item-text">เหงือกเจ็บเล็กน้อย หรือมีเลือดออกเล็กน้อยเวลาแปรงฟัน ใน 1–2 วันแรก</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">การดูแลหลังขูดหินปูน</div>
+      <div class="item">
+        <i class="ti ti-brush item-icon"></i>
+        <div class="item-text">แปรงฟันอย่างน้อย <strong>วันละ 2 ครั้ง</strong> เช้า-ก่อนนอน ด้วยแปรงขนนุ่ม</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-line-dashed item-icon"></i>
+        <div class="item-text">ใช้ <strong>ไหมขัดฟัน</strong> หรือแปรงซอกฟันทุกวัน เพื่อป้องกันหินปูนสะสม</div>
+      </div>
+      <div class="item">
+        <i class="ti ti-cup-off item-icon"></i>
+        <div class="item-text">หลีกเลี่ยงกาแฟ ชา และอาหารสีเข้ม <strong>ใน 24–48 ชม.แรก</strong></div>
+      </div>
+      <div class="item">
+        <i class="ti ti-calendar-repeat item-icon"></i>
+        <div class="item-text">มาขูดหินปูนสม่ำเสมอ <strong>ทุก 6 เดือน</strong> เพื่อสุขภาพช่องปากที่ยั่งยืน</div>
+      </div>
+    </div>
+
+    <div class="warn-card">
+      <div class="warn-title"><i class="ti ti-alert-triangle"></i> ติดต่อคลินิกทันที หากมีอาการ</div>
+      <div class="warn-item"><span class="dot"></span>เหงือกบวมแดงมาก หรือมีหนอง</div>
+      <div class="warn-item"><span class="dot"></span>เลือดออกมากผิดปกติ หรือไม่หยุดหลัง 24 ชม.</div>
+      <div class="warn-item"><span class="dot"></span>ปวดเหงือกรุนแรงขึ้นหลังวันที่ 3</div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <div class="contact-card">
+    <i class="ti ti-phone-call contact-icon"></i>
+    <div>
+      <div class="contact-label">Citylink DentalClinic</div>
+      <div class="contact-sub">โทรหาเราในเวลาทำการหากมีข้อสงสัย<br>หรืออาการผิดปกติใดๆ</div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">Citylink DentalClinic · คำแนะนำนี้เป็นเพียงข้อมูลเบื้องต้น<br>กรุณาปฏิบัติตามคำแนะนำของทันตแพทย์ที่ดูแลท่านเป็นหลัก</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
